@@ -4,4 +4,14 @@ const hello = (hname) => {
 
 // hello('karthi');
 
-console.log(global);
+//globle object
+//console.log(global);
+
+global.setTimeout(() => {
+  console.log('in the timeout');
+  clearInteral(intfunc);
+}, 5000);
+
+const intfunc = setInterval(() => {
+  console.log('in the interval');
+}, 1000); 
