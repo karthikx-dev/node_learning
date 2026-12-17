@@ -44,8 +44,26 @@ if(fs.existsSync('./docs/file.txt')) {
   })
 }
 
-if(!fs.existsSync('./docs'))
-
+if(fs.existsSync('./docs/file2.txt'))
   {
-      
+    fs.unlink('./docs/file2.txt',(err) => {
+      if(err){
+        console.log(err.message);
+      }else{
+        console.log('file deleted');
+      } 
+
+  })
   }
+
+  if(fs.existsSync('./docs')){
+
+     fs.rmdir('./docs',(err) => {
+    if(err){
+      console.log(err.message);
+    }else{
+      console.log('folder deleted');
+    }
+  })
+  }
+  
