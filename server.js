@@ -1,5 +1,6 @@
 const http = require('http');
 const fs = require('fs');
+const _ = require('lodash');
 
 const server =http.createServer((req, res) =>{
 
@@ -19,12 +20,11 @@ const server =http.createServer((req, res) =>{
       res.end(); 
     }
 
-
     else if(req.url == '/about'){
       path += 'about.html';
       res.statusCode = 200;
     }
-    else if(req.url == '/join'){
+    else if(req.url == '/joinus'){
       path += 'join.html';
       res.statusCode = 200;
     } 
@@ -47,4 +47,5 @@ const server =http.createServer((req, res) =>{
 
 server.listen(3000, 'localhost', () =>{
   console.log('server will be listening on port 3000');
+  console.log(_.random(10,15));
 }) ;
