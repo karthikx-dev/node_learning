@@ -8,14 +8,25 @@ const server =http.createServer((req, res) =>{
     console.log (req.url);
     let path = './docs/';
     
-    if(req.url  == '/home' || req.url == '/'){
+    if( req.url == '/'){
       path += 'index.html';
+      res.statusCode = 200;
     }
+    // redirect statuscode in importtant to redirect the page to another page
+    else if(req.url == '/home'){
+      res.setHeader('Location', '/');
+      res.statusCode = 301;
+      res.end(); 
+    }
+
+
     else if(req.url == '/about'){
       path += 'about.html';
+      res.statusCode = 200;
     }
     else if(req.url == '/join'){
       path += 'join.html';
+      res.statusCode = 200;
     } 
     else{
       path += 'notfound.html';
